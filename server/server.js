@@ -29,4 +29,7 @@ mongoose.connect(MONGO_URI)
         console.log('Connected to MongoDB');
         app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
     })
-    .catch((error) => console.log('Database connection error:', error));
+    .catch((error) => {
+        console.error('Database connection error:', error);
+        process.exit(1);
+    });
